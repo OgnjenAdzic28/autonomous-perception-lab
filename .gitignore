@@ -1,0 +1,23 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+target/
+*.egg-info/
+*.pt
+
+# Keep source-controlled placeholders, but never commit real datasets or bulky outputs.
+data/raw/*
+data/processed/*
+data/artifacts/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/artifacts/.gitkeep
+reports/demo/*.mp4
+reports/demo/*.gif
+reports/demo/*.png
+reports/metrics/*.json
+reports/figures/*.png
