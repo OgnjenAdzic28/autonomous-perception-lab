@@ -1,0 +1,22 @@
+dataset:
+  name: tiny
+  root: tests/fixtures/tiny_scene
+  camera: CAM_FRONT
+pipeline:
+  run_id: tiny_smoke
+  output_root: data/artifacts/runs
+  max_frames: 6
+  detector:
+    name: deterministic-fixture-detector
+    confidence_threshold: 0.4
+  depth:
+    name: synthetic-monocular-depth
+    mode: gradient
+  tracker:
+    name: simple-centroid-iou
+    iou_threshold: 0.15
+    max_age: 2
+  render:
+    fps: 6
+    width: 960
+    height: 360
