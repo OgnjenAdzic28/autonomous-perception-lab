@@ -1,0 +1,24 @@
+dataset:
+  name: kitti-tracking
+  root: data/raw/kitti_tracking_sample
+  camera: image_02
+pipeline:
+  run_id: kitti_tracking_yolo
+  output_root: data/artifacts/runs
+  max_frames: 12
+  detector:
+    name: ultralytics-yolo11n-coco
+    model_path: yolo11n.pt
+    confidence_threshold: 0.45
+    image_size: 640
+  depth:
+    name: kitti-velodyne-sparse-depth
+    mode: sparse
+  tracker:
+    name: simple-centroid-iou
+    iou_threshold: 0.15
+    max_age: 2
+  render:
+    fps: 10
+    width: 1242
+    height: 375
