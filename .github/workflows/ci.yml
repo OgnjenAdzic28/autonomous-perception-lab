@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Python dependencies
+        run: uv sync --extra dev
+      - name: Python lint
+        run: uv run ruff check .
+      - name: Python format check
+        run: uv run ruff format --check .
+      - name: Python tests
+        run: uv run pytest
+      - name: Rust format
+        run: cargo fmt --check
+      - name: Rust clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: Rust tests
+        run: cargo test --all
+      - name: Smoke pipeline
+        run: scripts/run_smoke.sh --fixture tiny
