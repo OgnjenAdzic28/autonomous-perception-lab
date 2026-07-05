@@ -1,0 +1,8 @@
+[workspace]
+members = ["crates/perception_core", "crates/replay_viewer"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/OgnjenAdzic28/autonomous-perception-lab"
